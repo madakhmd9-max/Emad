@@ -1,325 +1,292 @@
-<!DOCTYPE html>
+DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نموذج تجريبي - بيجر الطلبات</title>
-  <style>
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #f4f6f8;
-      margin: 0;
-      padding: 20px;
-      color: #1f2937;
-    }
-    .container {
-      max-width: 960px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    @media (max-width: 750px) {
-      .container {
-        grid-template-columns: 1fr;
-      }
-    }
-    .card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-    }
-    h2 {
-      margin-top: 0;
-      font-size: 18px;
-    }
-    input, button {
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #d1d5db;
-      font-size: 15px;
-    }
-    button {
-      background: #111827;
-      color: #ffffff;
-      border: none;
-      cursor: pointer;
-    }
-    button:hover {
-      opacity: 0.92;
-    }
-    button.ready-btn {
-      background: #16a34a;
-      padding: 7px 12px;
-      font-size: 13px;
-    }
-    button.del-btn {
-      background: #ef4444;
-      padding: 7px 10px;
-      font-size: 13px;
-    }
-    .order-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      margin-top: 10px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-    .prep {
-      background: #fef3c7;
-      color: #92400e;
-    }
-    .ready {
-      background: #dcfce7;
-      color: #166534;
-    }
-    .customer-box {
-      text-align: center;
-      padding: 20px;
-      border-radius: 12px;
-      margin-top: 12px;
-      background: #f9fafb;
-      border: 2px dashed #d1d5db;
-    }
-    .customer-box.is-ready {
-      background: #dcfce7;
-      border-color: #16a34a;
-      border-style: solid;
-    }
-    .big-status {
-      font-size: 22px;
-      font-weight: bold;
-      margin: 10px 0;
-    }
-    .row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .muted {
-      color: #6b7280;
-      font-size: 13px;
-      margin-top: 8px;
-    }
-    .actions {
-      display: flex;
-      gap: 6px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شركة الامتياز للخدمات الهندسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--bg2:#0d1424;--card:#111a2e;--line:#1f2d4a;--gold:#f5b942;--blue:#3aa0ff;--text:#e8eefc;--muted:#8d9bb8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.container{width:min(1150px,92%);margin:auto}
+/* NAV */
+nav{position:fixed;top:0;inset-inline:0;z-index:50;background:rgba(7,11,20,.75);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.3rem}
+.logo i{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#d98a0a);display:grid;place-items:center;color:#111;font-style:normal;transform:rotate(-8deg)}
+.menu{display:flex;gap:26px;font-weight:600}
+.menu a{color:var(--muted);transition:.3s}.menu a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:12px 28px;border-radius:12px;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:1rem;transition:.3s}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#e39a14);color:#1a1200;box-shadow:0 8px 25px rgba(245,185,66,.3)}
+.btn-gold:hover{transform:translateY(-3px)}
+.btn-line{border:1px solid var(--line);background:transparent;color:var(--text)}
+.btn-line:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:800px){.menu{display:none}}
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+#c3d{position:absolute;inset:0;width:100%;height:100%}
+#hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 50%,transparent 20%,var(--bg) 85%),linear-gradient(to top,var(--bg),transparent 30%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:620px;padding-top:90px}
+.tag{display:inline-block;padding:6px 18px;border:1px solid var(--gold);color:var(--gold);border-radius:30px;font-size:.9rem;margin-bottom:18px}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.3;margin-bottom:16px}
+h1 span{background:linear-gradient(90deg,var(--gold),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-content p{color:var(--muted);font-size:1.1rem;margin-bottom:30px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+/* SECTIONS */
+section{padding:90px 0;position:relative}
+.sec-head{text-align:center;margin-bottom:50px}
+.sec-head small{color:var(--gold);font-weight:700;letter-spacing:1px}
+.sec-head h2{font-size:2.3rem;font-weight:900}
+.sec-head p{color:var(--muted)}
+/* STATS */
+#stats{padding:0;margin-top:-60px;z-index:5}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center}
+.stat b{display:block;font-size:2.4rem;color:var(--gold);font-weight:900}
+.stat span{color:var(--muted)}
+/* SERVICES 3D CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;perspective:1000px}
+.tilt{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:30px;transition:transform .15s ease-out,border-color .3s;transform-style:preserve-3d;will-change:transform}
+.tilt:hover{border-color:var(--gold)}
+.tilt .ic{font-size:2.6rem;transform:translateZ(40px);display:inline-block;margin-bottom:10px}
+.tilt h3{transform:translateZ(30px);margin-bottom:6px}
+.tilt p{color:var(--muted);transform:translateZ(15px);font-size:.95rem}
+/* PROJECTS */
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+.filters button{padding:8px 22px;border-radius:30px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:inherit;font-weight:600;cursor:pointer;transition:.3s}
+.filters button.on,.filters button:hover{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+.proj{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:.3s}
+.proj:hover{transform:translateY(-8px);border-color:var(--blue)}
+.proj .pic{height:170px;display:grid;place-items:center;font-size:3.6rem;position:relative}
+.proj .pic::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.04) 22px 23px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.04) 22px 23px)}
+.proj .info{padding:20px}
+.proj .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-top:8px}
+.badge{color:var(--gold)}
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.cube-wrap{perspective:900px;display:grid;place-items:center;height:320px}
+.cube{width:170px;height:170px;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.cube div{position:absolute;inset:0;border:2px solid var(--gold);background:rgba(245,185,66,.07);display:grid;place-items:center;font-weight:900;font-size:1.1rem;color:var(--gold);backdrop-filter:blur(2px)}
+.cube div:nth-child(1){transform:translateZ(85px)}
+.cube div:nth-child(2){transform:rotateY(180deg) translateZ(85px)}
+.cube div:nth-child(3){transform:rotateY(90deg) translateZ(85px)}
+.cube div:nth-child(4){transform:rotateY(-90deg) translateZ(85px)}
+.cube div:nth-child(5){transform:rotateX(90deg) translateZ(85px)}
+.cube div:nth-child(6){transform:rotateX(-90deg) translateZ(85px)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+.manager{margin-top:24px;display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);padding:18px;border-radius:16px}
+.avatar{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--gold));display:grid;place-items:center;font-size:1.7rem;color:#111;font-weight:900}
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px}
+.box li{list-style:none;margin:12px 0;color:var(--muted)}
+input,select,textarea{width:100%;padding:13px 16px;margin-bottom:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:inherit;font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+#msg{margin-top:12px;color:#5be08f;font-weight:600}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted)}
+footer a{color:var(--gold);cursor:pointer}
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:100;padding:20px}
+.modal.show{display:grid}
+.modal .in{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:26px;width:min(850px,100%);max-height:85vh;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+.reveal.in-view{opacity:1;transform:none}
+</style>
 </head>
 <body>
-  <div class="container">
-    <!-- قسم الكاشير -->
-    <div class="card">
-      <h2>الكاشير - إدارة الطلبات</h2>
-      <div class="row">
-        <input id="newOrderNumber" type="text" placeholder="رقم الطلب (مثال: 105)" />
-        <button onclick="addOrder()">إضافة طلب</button>
-      </div>
-      <div id="cashierOrders"></div>
-      <p class="muted">المزامنة الحية نشطة مع قاعدة البيانات.</p>
-    </div>
 
-    <!-- قسم الزبون -->
-    <div class="card">
-      <h2>الزبون - متابعة حالة الطلب</h2>
-      <div class="row">
-        <input id="trackOrderNumber" type="text" placeholder="أدخل رقم طلبك (مثال: 105)" />
-        <button onclick="trackOrder()">متابعة</button>
-        <button type="button" onclick="enableSound()" style="background:#2563eb;">تفعيل الصوت</button>
-      </div>
-      <div id="customerStatusBox" class="customer-box">
-        <div class="big-status">أدخل رقم طلبك لمتابعته</div>
-        <div class="muted">ستتحدث الحالة تلقائياً فور جاهزية طلبك</div>
-      </div>
-    </div>
+<nav><div class="container">
+  <a href="#hero" class="logo"><i>ا</i> الامتياز</a>
+  <div class="menu"><a href="#services">خدماتنا</a><a href="#projects">مشاريعنا</a><a href="#about">من نحن</a><a href="#contact">اتصل بنا</a></div>
+  <a href="#contact" class="btn btn-gold">اطلب عرض سعر</a>
+</div></nav>
+
+<header id="hero">
+  <canvas id="c3d"></canvas>
+  <div class="container"><div class="hero-content">
+    <span class="tag">شركة هندسية متكاملة</span>
+    <h1>نبني المستقبل <span>بدقة هندسية</span> واحترافية</h1>
+    <p>شركة الامتياز تقدّم حلولًا هندسية متكاملة في التصميم المعماري والإنشائي والإشراف وإدارة المشاريع بأحدث تقنيات النمذجة ثلاثية الأبعاد.</p>
+    <div class="hero-btns"><a href="#projects" class="btn btn-gold">استعرض مشاريعنا</a><a href="#contact" class="btn btn-line">تواصل معنا</a></div>
+  </div></div>
+</header>
+
+<section id="stats"><div class="container"><div class="stats" id="statsBox"></div></div></section>
+
+<section id="services"><div class="container">
+  <div class="sec-head reveal"><small>ماذا نقدم</small><h2>خدماتنا الهندسية</h2><p>حلول شاملة من الفكرة حتى التسليم</p></div>
+  <div class="grid" id="servicesBox"></div>
+</div></section>
+
+<section id="projects" style="background:var(--bg2)"><div class="container">
+  <div class="sec-head reveal"><small>أعمالنا</small><h2>مشاريعنا المنجزة</h2></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="projectsBox"></div>
+</div></section>
+
+<section id="about"><div class="container about">
+  <div class="reveal">
+    <div class="sec-head" style="text-align:right"><small>من نحن</small><h2>شركة الامتياز</h2></div>
+    <p style="color:var(--muted)" id="aboutText"></p>
+    <div class="manager"><div class="avatar">ح</div><div><b id="mgrName"></b><br><span style="color:var(--gold)">مدير الشركة</span></div></div>
   </div>
+  <div class="cube-wrap"><div class="cube"><div>تصميم</div><div>إشراف</div><div>تنفيذ</div><div>جودة</div><div>دقة</div><div>ابتكار</div></div></div>
+</div></section>
 
-  <script>
-    const DB_URL = "https://mad-e8e8d-default-rtdb.firebaseio.com/orders";
-    let latestOrders = {};
-    let trackedOrderId = "";
-    let lastNotifiedReady = false;
-    let audioCtx = null;
+<section id="contact" style="background:var(--bg2)"><div class="container">
+  <div class="sec-head reveal"><small>تواصل</small><h2>ابدأ مشروعك معنا</h2></div>
+  <div class="contact">
+    <div class="box"><h3>معلومات التواصل</h3><ul id="contactList"></ul></div>
+    <form class="box" id="form">
+      <input id="fn" placeholder="الاسم الكامل" required>
+      <input id="fp" placeholder="رقم الهاتف" required>
+      <select id="fs"></select>
+      <textarea id="ft" rows="4" placeholder="تفاصيل المشروع" required></textarea>
+      <button class="btn btn-gold" style="width:100%">إرسال الطلب</button>
+      <div id="msg"></div>
+    </form>
+  </div>
+</div></section>
 
-    function enableSound() {
-      try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
-        playBeep();
-      } catch (e) {
-        console.log("Audio error:", e);
-      }
-    }
+<footer><div class="container">© 2026 شركة الامتياز للخدمات الهندسية — المدير: <span id="mgr2"></span> · <a id="adminLink">لوحة الطلبات</a></div></footer>
 
-    function playBeep() {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(880, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.35);
-    }
+<div class="modal" id="modal"><div class="in">
+  <div style="display:flex;justify-content:space-between;margin-bottom:14px"><h3>الطلبات المستلمة</h3><button class="btn btn-line" id="closeM">إغلاق</button></div>
+  <div id="reqTable"></div>
+  <button class="btn btn-line" id="clearR" style="margin-top:14px">مسح الطلبات</button>
+</div></div>
 
-    async function addOrder() {
-      const input = document.getElementById("newOrderNumber");
-      const orderNum = input.value.trim();
-      if (!orderNum) return;
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============ قاعدة البيانات الجاهزة (قابلة للتعديل) ============ */
+const DB = {
+  company:{
+    name:"الامتياز", fullName:"شركة الامتياز للخدمات الهندسية",
+    manager:"المهندس حسين أحمد الزايدي",
+    about:"شركة الامتياز شركة هندسية احترافية يقودها المهندس حسين أحمد الزايدي، تجمع بين الخبرة الميدانية والتقنيات الحديثة في النمذجة ثلاثية الأبعاد (3D) وتقنية BIM لتقديم تصاميم دقيقة ومشاريع منفذة بأعلى معايير الجودة والالتزام بالمواعيد.",
+    contacts:[["📍","مدينة البيضاء، ليبيا"],["📞","0925894688"],["🕘","السبت – الخميس: 8 ص – 4 م"]]
+  },
+  stats:[{n:150,l:"مشروع منجز"},{n:12,l:"سنة خبرة"},{n:40,l:"مهندس وفني"},{n:98,l:"% رضا العملاء",}],
+  services:[
+    {icon:"🏛️",title:"التصميم المعماري",desc:"تصاميم مبتكرة للمباني السكنية والتجارية مع واجهات ثلاثية الأبعاد واقعية."},
+    {icon:"🏗️",title:"التصميم الإنشائي",desc:"حسابات وتصاميم إنشائية دقيقة وفق الكودات العالمية."},
+    {icon:"🧊",title:"النمذجة ثلاثية الأبعاد BIM",desc:"نماذج BIM متكاملة تكشف التعارضات قبل التنفيذ وتقلل التكلفة."},
+    {icon:"👷",title:"الإشراف على التنفيذ",desc:"إشراف ميداني مستمر لضمان مطابقة الأعمال للمخططات والمواصفات."},
+    {icon:"⚡",title:"الكهرباء والميكانيك",desc:"تصميم وتنفيذ أنظمة الكهرباء والتكييف والسباكة وإطفاء الحريق."},
+    {icon:"📊",title:"إدارة المشاريع وجدولة الكميات",desc:"حصر الكميات وإعداد الجداول الزمنية وضبط التكاليف."}
+  ],
+  categories:["الكل","سكني","تجاري","صناعي","بنية تحتية"],
+  projects:[
+    {name:"مجمع الواحة السكني",cat:"سكني",year:2025,area:"12,000 م²",icon:"🏘️",c:"#1d4ed8"},
+    {name:"برج الامتياز التجاري",cat:"تجاري",year:2024,area:"8,500 م²",icon:"🏢",c:"#b45309"},
+    {name:"مصنع الشرق للأغذية",cat:"صناعي",year:2024,area:"20,000 م²",icon:"🏭",c:"#0f766e"},
+    {name:"فيلا النخيل الحديثة",cat:"سكني",year:2026,area:"650 م²",icon:"🏡",c:"#7c3aed"},
+    {name:"جسر الوادي الأخضر",cat:"بنية تحتية",year:2023,area:"1.2 كم",icon:"🌉",c:"#be123c"},
+    {name:"مركز المدينة التجاري",cat:"تجاري",year:2025,area:"15,000 م²",icon:"🏬",c:"#0369a1"}
+  ]
+};
 
-      const safeKey = encodeURIComponent(orderNum);
-      await fetch(`${DB_URL}/${safeKey}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          number: orderNum,
-          status: "preparing",
-          updatedAt: Date.now()
-        })
-      });
+/* ============ بناء الصفحة من قاعدة البيانات ============ */
+const $=id=>document.getElementById(id);
+$("mgrName").textContent=DB.company.manager;
+$("mgr2").textContent=DB.company.manager;
+$("aboutText").textContent=DB.company.about;
+$("contactList").innerHTML=DB.company.contacts.map(c=>`<li>${c[0]} ${c[1]}</li>`).join("");
+$("statsBox").innerHTML=DB.stats.map(s=>`<div class="stat"><b data-n="${s.n}">0</b><span>${s.l}</span></div>`).join("");
+$("servicesBox").innerHTML=DB.services.map(s=>`<div class="tilt"><span class="ic">${s.icon}</span><h3>${s.title}</h3><p>${s.desc}</p></div>`).join("");
+$("fs").innerHTML='<option value="">نوع الخدمة المطلوبة</option>'+DB.services.map(s=>`<option>${s.title}</option>`).join("");
 
-      input.value = "";
-      await fetchOrders();
-    }
+function renderProjects(cat="الكل"){
+  $("filters").innerHTML=DB.categories.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join("");
+  $("projectsBox").innerHTML=DB.projects.filter(p=>cat==="الكل"||p.cat===cat).map(p=>`
+    <div class="proj"><div class="pic" style="background:linear-gradient(135deg,${p.c},#0b1020)">${p.icon}</div>
+    <div class="info"><h3>${p.name}</h3><div class="meta"><span class="badge">${p.cat}</span><span>${p.area}</span><span>${p.year}</span></div></div></div>`).join("");
+  document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>renderProjects(b.dataset.c));
+}
+renderProjects();
 
-    async function markReady(safeKey) {
-      await fetch(`${DB_URL}/${safeKey}.json`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          status: "ready",
-          updatedAt: Date.now()
-        })
-      });
-      await fetchOrders();
-    }
+/* عدّاد الإحصائيات */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; io.unobserve(e.target);
+  if(e.target.dataset.n){let n=+e.target.dataset.n,i=0;const t=setInterval(()=>{i+=Math.ceil(n/50);if(i>=n){i=n;clearInterval(t)}e.target.textContent=i+"+"},30)}
+  else e.target.classList.add("in-view");
+}),{threshold:.3});
+document.querySelectorAll("[data-n],.reveal").forEach(el=>io.observe(el));
 
-    async function deleteOrder(safeKey) {
-      await fetch(`${DB_URL}/${safeKey}.json`, {
-        method: "DELETE"
-      });
-      await fetchOrders();
-    }
+/* بطاقات ثلاثية الأبعاد تتفاعل مع الماوس */
+document.querySelectorAll(".tilt").forEach(card=>{
+  card.addEventListener("mousemove",e=>{
+    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg)`;
+  });
+  card.addEventListener("mouseleave",()=>card.style.transform="");
+});
 
-    function trackOrder() {
-      const val = document.getElementById("trackOrderNumber").value.trim();
-      if (!val) return;
-      trackedOrderId = val;
-      lastNotifiedReady = false;
-      renderCustomerStatus();
-    }
+/* ============ نموذج الطلبات (يُحفظ في المتصفح) ============ */
+const KEY="alimtiyaz_requests";
+const getReq=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}};
+const setReq=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+$("form").onsubmit=e=>{
+  e.preventDefault();
+  const a=getReq();
+  a.push({id:Date.now(),name:$("fn").value,phone:$("fp").value,service:$("fs").value||"غير محدد",text:$("ft").value,date:new Date().toLocaleString("ar-LY")});
+  setReq(a); e.target.reset();
+  $("msg").textContent="✔ تم استلام طلبك، سنتواصل معك قريبًا.";
+};
+function showReq(){
+  const a=getReq();
+  $("reqTable").innerHTML=a.length?`<table><tr><th>الاسم</th><th>الهاتف</th><th>الخدمة</th><th>التفاصيل</th><th>التاريخ</th></tr>${a.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${esc(r.service)}</td><td>${esc(r.text)}</td><td>${esc(r.date)}</td></tr>`).join("")}</table>`:"<p style='color:var(--muted)'>لا توجد طلبات بعد.</p>";
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("adminLink").onclick=()=>{showReq();$("modal").classList.add("show")};
+$("closeM").onclick=()=>$("modal").classList.remove("show");
+$("clearR").onclick=()=>{setReq([]);showReq()};
 
-    function renderCashierOrders() {
-      const container = document.getElementById("cashierOrders");
-      const entries = Object.entries(latestOrders || {});
-      if (entries.length === 0) {
-        container.innerHTML = `<p class="muted">لا توجد طلبات حالياً.</p>`;
-        return;
-      }
-
-      entries.sort((a, b) => (b[1]?.updatedAt || 0) - (a[1]?.updatedAt || 0));
-
-      container.innerHTML = entries.map(([key, order]) => {
-        const isReady = order.status === "ready";
-        const badgeClass = isReady ? "badge ready" : "badge prep";
-        const badgeText = isReady ? "جاهز للاستلام" : "قيد التحضير";
-        const readyBtn = !isReady
-          ? `<button class="ready-btn" onclick="markReady('${key}')">جاهز</button>`
-          : "";
-        return `
-          <div class="order-item">
-            <div>
-              <strong>طلب #${escapeHtml(order.number || key)}</strong>
-              <span class="${badgeClass}">${badgeText}</span>
-            </div>
-            <div class="actions">
-              ${readyBtn}
-              <button class="del-btn" onclick="deleteOrder('${key}')">حذف</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderCustomerStatus() {
-      const box = document.getElementById("customerStatusBox");
-      if (!trackedOrderId) return;
-
-      const found = Object.values(latestOrders || {}).find(
-        (o) => String(o.number) === String(trackedOrderId)
-      );
-
-      if (!found) {
-        box.className = "customer-box";
-        box.innerHTML = `
-          <div class="big-status">الطلب #${escapeHtml(trackedOrderId)}</div>
-          <div class="muted">لم يتم العثور على الطلب بعد أو تم إنهاؤه</div>
-        `;
-        lastNotifiedReady = false;
-        return;
-      }
-
-      if (found.status === "ready") {
-        box.className = "customer-box is-ready";
-        box.innerHTML = `
-          <div class="big-status">طلبك #${escapeHtml(found.number)} جاهز!</div>
-          <div>يرجى التوجه للاستلام من الكاشير</div>
-        `;
-        if (!lastNotifiedReady) {
-          lastNotifiedReady = true;
-          playBeep();
-        }
-      } else {
-        box.className = "customer-box";
-        box.innerHTML = `
-          <div class="big-status">طلبك #${escapeHtml(found.number)} قيد التحضير</div>
-          <div class="muted">نعمل على تجهيز طلبك الآن...</div>
-        `;
-        lastNotifiedReady = false;
-      }
-    }
-
-    function escapeHtml(text) {
-      return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    async function fetchOrders() {
-      try {
-        const res = await fetch(`${DB_URL}.json?t=${Date.now()}`);
-        const data = await res.json();
-        latestOrders = data || {};
-        renderCashierOrders();
-        renderCustomerStatus();
-      } catch (err) {
-        console.error("Error fetching orders:", err);
-      }
-    }
-
-    fetchOrders();
-    setInterval(fetchOrders, 2500);
-  </script>
+/* ============ مشهد ثلاثي الأبعاد (Three.js) ============ */
+(function(){
+  if(typeof THREE==="undefined")return;
+  const cv=$("c3d"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.1,200);
+  C.position.set(14,11,16);
+  const city=new THREE.Group();S.add(city);
+  S.add(new THREE.AmbientLight(0xffffff,.6));
+  const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(10,20,10);S.add(dl);
+  const gm=new THREE.MeshStandardMaterial({color:0x13203b,transparent:true,opacity:.85,metalness:.4,roughness:.4});
+  const em=new THREE.LineBasicMaterial({color:0xf5b942});
+  const bm=new THREE.LineBasicMaterial({color:0x3aa0ff,transparent:true,opacity:.6});
+  const blds=[];
+  for(let x=-5;x<=5;x++)for(let z=-5;z<=5;z++){
+    if(Math.random()<.3)continue;
+    const h=.6+Math.random()*(Math.hypot(x,z)<3?7:3.5);
+    const g=new THREE.BoxGeometry(.8,h,.8);
+    const m=new THREE.Mesh(g,gm);m.position.set(x*1.3,h/2,z*1.3);
+    const ed=new THREE.LineSegments(new THREE.EdgesGeometry(g),h>5?em:bm);m.add(ed);
+    m.userData={h,t:Math.random()*6};city.add(m);blds.push(m);
+  }
+  const grid=new THREE.GridHelper(20,40,0x3aa0ff,0x1f2d4a);grid.material.transparent=true;grid.material.opacity=.4;city.add(grid);
+  let mx=0,my=0;
+  addEventListener("mousemove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  function size(){const h=$("hero");R.setSize(h.clientWidth,h.clientHeight,false);C.aspect=h.clientWidth/h.clientHeight;C.updateProjectionMatrix();
+    city.position.x=innerWidth>800?-4:0}
+  addEventListener("resize",size);size();
+  const clock=new THREE.Clock();
+  (function loop(){
+    requestAnimationFrame(loop);
+    const t=clock.getElapsedTime();
+    city.rotation.y=t*.12+mx*.6;
+    C.position.y=11+my*3;C.lookAt(city.position.x,2,0);
+    blds.forEach(b=>{b.scale.y=1+Math.sin(t*.8+b.userData.t)*.04;});
+    R.render(S,C);
+  })();
+})();
+</script>
 </body>
 </html>
